@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Receipt Art Printer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ── Header ─────────────────────────────────────────────── -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🧾</span>
+        <div>
+          <h1>Receipt Art</h1>
+          <p>Epson TM-T82III Printer</p>
+        </div>
+      </div>
+      <div class="status-bar">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Connecting to server…</span>
+      </div>
+    </header>
+
+    <!-- ── Main Layout ─────────────────────────────────────────── -->
+    <main class="main">
+
+      <!-- Left: Controls -->
+      <aside class="sidebar">
+
+        <!-- Tabs Header -->
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="photo">🖼️ Photo Print</button>
+          <button class="tab-btn" data-tab="maori">📖 Māori Word</button>
+        </div>
+
+        <!-- TAB CONTENT: PHOTO PRINT -->
+        <div class="tab-content active" id="tab-photo">
+          <!-- Upload Zone -->
+          <section class="card">
+            <h2 class="section-title">📁 Upload Image</h2>
+            <div class="upload-zone" id="uploadZone">
+              <input type="file" id="fileInput" accept="image/*" hidden />
+              <div class="upload-icon">⬆️</div>
+              <p class="upload-primary">Drop image here</p>
+              <p class="upload-secondary">or click to browse</p>
+              <p class="upload-hint">JPG, PNG, WEBP, GIF supported</p>
+            </div>
+          </section>
+
+        <!-- Adjustments -->
+        <section class="card" id="adjustCard">
+          <h2 class="section-title">🎨 Adjustments</h2>
+
+          <div class="slider-group">
+            <label class="slider-label">
+              <span>Brightness</span>
+              <span class="slider-value" id="brightnessVal">0</span>
+            </label>
+            <input type="range" id="brightness" class="slider" min="-100" max="100" value="0" />
+          </div>
+
+          <div class="slider-group">
+            <label class="slider-label">
+              <span>Contrast</span>
+              <span class="slider-value" id="contrastVal">0</span>
+            </label>
+            <input type="range" id="contrast" class="slider" min="-100" max="100" value="0" />
+          </div>
+
+          <div class="slider-group">
+            <label class="slider-label">
+              <span>Threshold</span>
+              <span class="slider-value" id="thresholdVal">128</span>
+            </label>
+            <input type="range" id="threshold" class="slider" min="0" max="255" value="128" />
+          </div>
+
+          <button class="btn btn-ghost" id="resetBtn">↺ Reset Adjustments</button>
+        </section>
+        </div> <!-- End Tab Photo -->
+
+        <!-- TAB CONTENT: MĀORI WORD -->
+        <div class="tab-content" id="tab-maori">
+          <section class="card">
+            <h2 class="section-title">📖 Kupu o te Rā</h2>
+            <p class="hint-text" style="margin-bottom: 1rem;">
+              Scrape today's Māori Word of the Day from <strong>kupu.maori.nz</strong>, complete with meaning and example sentences.
+            </p>
+            <button class="btn btn-ghost" id="fetchWordBtn" style="border: 1px solid var(--accent); color: var(--accent);">
+              <span>🔍</span> Fetch Today's Word
+            </button>
+            
+            <div id="wordStatusArea" style="margin-top: 1rem; opacity: 0.7; font-size: 0.9rem;">
+              Click above to load...
+            </div>
+          </section>
+        </div> <!-- End Tab Maori -->
+
+        <!-- Printer Settings -->
+        <section class="card">
+          <h2 class="section-title">🖨️ Printer</h2>
+          <div class="webusb-controls">
+            <button class="btn btn-ghost" id="connectUsbBtn">
+              <span>🔌</span> Connect Epson USB
+            </button>
+            <p class="hint-text" id="usbStatusText" style="margin-top: 8px;">Not connected</p>
+          </div>
+          <button class="btn btn-test" id="testPrintBtn" disabled>
+            <span>🧪</span> Send Test Print
+          </button>
+        </section>
+
+        <!-- Print Button -->
+        <button class="btn btn-primary" id="printBtn" disabled>
+          <span class="btn-icon">🖨️</span>
+          <span id="printBtnText">PRINT RECEIPT</span>
+        </button>
+
+      </aside>
+
+      <!-- Right: Preview -->
+      <section class="preview-panel">
+        <h2 class="section-title center">📄 Receipt Preview</h2>
+        <p class="preview-subtitle" id="previewSubtitle">Upload an image to see the dithered preview</p>
+
+        <div class="receipt-container">
+          <div class="receipt-header-tape"></div>
+          <div class="receipt-body" id="receiptBody">
+            <div class="empty-receipt" id="emptyReceipt">
+              <div class="empty-icon">📷</div>
+              <p>No image loaded</p>
+            </div>
+            <canvas id="previewCanvas" style="display:none;"></canvas>
+          </div>
+          <div class="receipt-footer-tape"></div>
+        </div>
+
+        <p class="dims-text" id="dimsText"></p>
+      </section>
+
+    </main>
+
+    <!-- ── Toast Notification ──────────────────────────────────── -->
+    <div class="toast" id="toast"></div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
